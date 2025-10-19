@@ -1,0 +1,35 @@
+p1
+SELECT
+  o.id,
+  o.`date`,
+  YEAR(STR_TO_DATE(o.`date`, '%Y-%m-%d'))  AS `year`,
+  MONTH(STR_TO_DATE(o.`date`, '%Y-%m-%d')) AS `month`,
+  DAY(STR_TO_DATE(o.`date`, '%Y-%m-%d'))   AS `day`
+FROM `goit-rdb-hw-03`.orders AS o;
+
+p2
+SELECT
+  o.id,
+  o.`date`,
+  DATE_ADD(STR_TO_DATE(o.`date`, '%Y-%m-%d'), INTERVAL 1 DAY) AS date_plus_1d
+FROM `goit-rdb-hw-03`.orders AS o;
+
+p3
+SELECT
+  o.id,
+  o.`date`,
+  UNIX_TIMESTAMP(STR_TO_DATE(o.`date`, '%Y-%m-%d')) AS ts_seconds
+FROM `goit-rdb-hw-03`.orders AS o;
+
+p4
+SELECT COUNT(*) AS cnt
+FROM `goit-rdb-hw-03`.orders AS o
+WHERE STR_TO_DATE(o.`date`, '%Y-%m-%d')
+      BETWEEN '1996-07-10 00:00:00' AND '1996-10-08 00:00:00';
+
+p5
+SELECT
+  o.id,
+  o.`date`,
+  JSON_OBJECT('id', o.id, 'date', o.`date`) AS obj
+FROM `goit-rdb-hw-03`.orders AS o;
